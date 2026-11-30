@@ -7,7 +7,7 @@ interface CardInterface{
 }
 const Card: FC<CardInterface>  = ({children, title, footer, divider=false})=>{
     return( 
-        <div className="bg-white shadow-lg px-5 py-4 rounded-lg border border-grayu-100 space-y-2">
+        <div className="bg-white shadow-lg px-5 py-4 rounded-lg border border-gray-100 space-y-2">
             {
                 title && 
                 <h1 className="text-lg font-semibold">{title}</h1>
