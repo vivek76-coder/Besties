@@ -1,15 +1,25 @@
-import { Link } from "react-router-dom"
+import { Link, Outlet, useLocation } from "react-router-dom"
 import Avatar from '../shared/Avatar'
 import Card from "../shared/Card"
+import { useState } from "react"
+import Button from "../shared/Button"
 
 
 const Layout = ()=>{
-    const leftAsideSize = 350
+    const [leftAsidesize, setleftAsideSize] = useState(140)
     const rightAsideSize = 450
+    const  collapseSize = 140
+    const {pathname} = useLocation()
+    
+    const getpathname = (path:string)=>{
+        return path.split("/").pop()?.split("-").join("")
+    }
 
     const sectionDimention = {
-        width: `calc(100% - ${leftAsideSize+rightAsideSize}px)`,
-        marginLeft: leftAsideSize 
+        width: `cal(100%-${leftAsidesize+rightAsideSize}px)`,
+        marginLeft: leftAsidesize,
+        transition: '0.2s' 
+
     }
 
     const menus = [
@@ -32,45 +42,89 @@ const Layout = ()=>{
 
     return(
         <div className="min-h-screen">
-            <aside className="bg-white fixed top-0 left-0 h-full p-8 overflow-auto" style={{width:leftAsideSize}}>
+            <aside className="bg-white fixed top-0 left-0 h-full p-8 overflow-auto" style={{width:leftAsidesize, transition: '0.2s'}}>
                 <div className="space-y-8 h-full rounded-2xl p-8 bg-gradient-to-br from-indigo-900 via-purple-800 to-blue-900">
-                    <Avatar title="vivek singh thakur"
-                            subtitle="fullstack developer"
-                            image="images/logo.webp"
-                            titleColor="white"
-                            subtitleColor="#ddd"/>
+                    {
+                        leftAsidesize === collapseSize 
+                            ? <i className="ri-user-fill text-xl text-white animate__animated animate__fadeIn"></i>
+                            : <div className="animate__animated animate__fadeIn">
+                                <Avatar title="vivek singh thakur"
+                                        subtitle="fullstack developer"
+                                        image="images/logo.webp"
+                                        titleColor="white"
+                                        subtitleColor="#ddd"/>
+                               </div>
+                    }
+                    <>
                     {
                         menus.map((item, index)=>(
                             <Link key={index} to={item.href} className="flex items-center gap-3 text-gray-300 py-3 hover:text-white">
                                 <i className={`${item.icon} text-xl`}></i>
-                                <label className="capitalize">{item.label}</label>
+                                <label className={`capitalize ${leftAsidesize === collapseSize? 'hidden': ''}`}>{item.label}</label>
                             </Link>
                         ))
                     }
+                    </>
 
                     <button className="flex items-center gap-2 text-gray-300 py-3 hover:text-white">
                         <i className="ri-logout-circle-r-line text-xl"></i>
-                        <label>Logout</label>
+                        <label className={`capitalize ${leftAsidesize===collapseSize?"hidden": ''}`}>Logout</label>
                     </button>
                 </div>
             </aside>
             
-            <section className="py-8 px-1" style={sectionDimention}><Card></Card></section>
+            <section className="py-8 px-1" style={sectionDimention}>
+                <Card title={<div className="flex gap-4 items-center">
+                    <button className="bg-gray-100 w-10 h-10 rounded-full hover:bg-sllate-200" onClick={()=>setleftAsideSize(leftAsidesize === 350 ? collapseSize : 350)}><i className="ri-arrow-left-line"></i></button>
+                    <h1>{getpathname(pathname)}</h1></div>}> <Outlet/>
+                </Card>
+            </section>
 
-            <aside className="bg-white fixed top-0 right-0 h-fulll p-8 overflow-auto" style={{width:rightAsideSize}}>
-                <Card title="my friends" divider>
+            <aside className="bg-white fixed top-0 right-0 h-fulll p-8 overflow-auto" style={{width:rightAsideSize, transition:'0.2s'}}>
+                <div className="h-[250px] overflow-auto">
+                <Card title="suggestedd" divider>
                     <div className="space-y-5">
                         {
                             Array(20).fill(0).map((item, index)=>(
-                                <Avatar size="md"
-                                image="images/logo.webp"
-                                title="saurav kumar"
-                                subtitle={
-                                    <div className="flex items-center gap-2">
-                                        <div className="w-[8px] h-[8px] rounded-full bg-green-100"></div>
-                                        <p className="text-gray-500 text-xs"> Online</p>
+                                <div key={index} className="flex gap-4">
+                                    <img src="images/logo.webp" alt="webp" className="w-16 h-16 rounded objet-cover"/>
+                                    <div>
+                                        <h1 className="text-black font-medium">Ravi ranjan kumar</h1>
+                                        <button className="bg-green-400 text-white rounded px-2 py-1 text-xs hover:bg-green-500 mt-1"> <i className="ri-user-add-line mr-1"> Add Friend</i> </button>
+
                                     </div>
-                                }/>
+                                </div>
+
+                            ))
+                        }
+                    </div>
+                </Card>
+                </div>
+                <Card title='friends' divider>
+                    <div className="space-y-5 overflow-auto">
+                        {
+                            Array(20).fill(0).map((item, index)=>(
+                                <div key={index} className="bg-gray-50 p-3 rounded-lg flex justify-between">
+                                    <Avatar size="md"
+                                            image="images/logo.webp"
+                                            title="saurav kumar"
+                                            subtitle={
+                                                <small className={`${index % 2 === 0 ? 'text-zinc-400' : "text-green-400"} font-medium`}>{index % 2 === 0 ? 'online' : "offline"}</small>
+                                    }/>
+                                    
+                                    <div className="space-x-3">
+                                        <Link to='/app/chat' className="hover:text-blue-600 text-blue-500">
+                                            <i className="ri-chat-ai-line"></i>
+                                        </Link>
+                                        <Link to='/app/video-chat' className="hover:text-green-400 text-green-500">
+                                            <i className="ri-phone-line"></i>
+                                        </Link>
+                                        <Link to='/app/video-call' className="hover:text-amber-600 text-amber-500">
+                                            <i className="ri-video-on-ai-line"></i>
+                                        </Link>
+                                    </div>
+
+                                </div>
                             ))
                         }
                     </div>

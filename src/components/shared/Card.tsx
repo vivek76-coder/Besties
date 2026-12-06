@@ -1,7 +1,7 @@
-import { type FC, type ReactElement } from "react"
+import { type FC, type ReactElement, type ReactNode } from "react"
 interface CardInterface{
     children?: ReactElement
-    title?: string
+    title?: ReactNode
     footer?: ReactElement
     divider?: boolean
 }
