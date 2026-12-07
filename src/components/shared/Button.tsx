@@ -25,6 +25,9 @@ const Button: FC<ButtonInterface> = ({children, type="primary", onClick, icon})=
                 icon && 
                 <i className={`ri-${icon} mr-1`}></i>
             }
+            {
+                children
+            }
         </button>
     )
 }

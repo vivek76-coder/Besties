@@ -16,7 +16,7 @@ const Layout = ()=>{
     }
 
     const sectionDimention = {
-        width: `cal(100%-${leftAsidesize+rightAsideSize}px)`,
+        width: `calc(100% - ${leftAsidesize+rightAsideSize}px)`,
         marginLeft: leftAsidesize,
         transition: '0.2s' 
 
@@ -25,17 +25,17 @@ const Layout = ()=>{
     const menus = [
         {
             icon: 'ri-home-9-line',
-            href:'/app',
+            href:'/app/dashboard',
             label: 'dashboard'
         },
         {
             icon: 'ri-chat-smile-3-line',
-            href:'/posts',
+            href:'/app/posts',
             label: 'my post'
         },
         {
             icon: 'ri-group-line',
-            href:'/friends',
+            href:'/app/friends',
             label: 'friends'
         }
     ]
@@ -50,7 +50,7 @@ const Layout = ()=>{
                             : <div className="animate__animated animate__fadeIn">
                                 <Avatar title="vivek singh thakur"
                                         subtitle="fullstack developer"
-                                        image="images/logo.webp"
+                                        image="/images/logo.webp"
                                         titleColor="white"
                                         subtitleColor="#ddd"/>
                                </div>
@@ -87,7 +87,7 @@ const Layout = ()=>{
                         {
                             Array(20).fill(0).map((item, index)=>(
                                 <div key={index} className="flex gap-4">
-                                    <img src="images/logo.webp" alt="webp" className="w-16 h-16 rounded objet-cover"/>
+                                    <img src="/images/logo.webp" alt="webp" className="w-16 h-16 rounded objet-cover"/>
                                     <div>
                                         <h1 className="text-black font-medium">Ravi ranjan kumar</h1>
                                         <button className="bg-green-400 text-white rounded px-2 py-1 text-xs hover:bg-green-500 mt-1"> <i className="ri-user-add-line mr-1"> Add Friend</i> </button>
@@ -106,7 +106,7 @@ const Layout = ()=>{
                             Array(20).fill(0).map((item, index)=>(
                                 <div key={index} className="bg-gray-50 p-3 rounded-lg flex justify-between">
                                     <Avatar size="md"
-                                            image="images/logo.webp"
+                                            image="/images/logo.webp"
                                             title="saurav kumar"
                                             subtitle={
                                                 <small className={`${index % 2 === 0 ? 'text-zinc-400' : "text-green-400"} font-medium`}>{index % 2 === 0 ? 'online' : "offline"}</small>
@@ -116,7 +116,7 @@ const Layout = ()=>{
                                         <Link to='/app/chat' className="hover:text-blue-600 text-blue-500">
                                             <i className="ri-chat-ai-line"></i>
                                         </Link>
-                                        <Link to='/app/video-chat' className="hover:text-green-400 text-green-500">
+                                        <Link to='/app/voice-chat' className="hover:text-green-400 text-green-500">
                                             <i className="ri-phone-line"></i>
                                         </Link>
                                         <Link to='/app/video-call' className="hover:text-amber-600 text-amber-500">
