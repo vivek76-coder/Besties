@@ -1,26 +1,28 @@
-import type { FC } from "react"
+import type { FC, ReactNode, SyntheticEvent } from "react"
+
+export type FormDataType = Record<string, FormDataEntryValue>
 
 interface FormInterface {
-    children?: any
-    onValue?: any
+    children: ReactNode
+    className: string
+    onValue: (value: FormDataType)=>void
 }
-const Form: FC<FormInterface> = ({children, onValue}) =>{
-    const getValue = (e: any) =>{
+
+const Form: FC<FormInterface> = ({children, className, onValue})=>{
+    const handleForm = (e: SyntheticEvent<HTMLFormElement>)=>{
         e.preventDefault()
-        const form = e.target
-        const inputs = form.getElementByTagName('input')
-        const formData = {}
-        for(let input of inputs){
-            const key = input.name
-            const value = input.value
-            formData[key] = value
-        }
-        onValue(formData)
+        const form = e.currentTarget
+        const formData = new FormData(form)
+        const data: FormDataType = {}
+        formData.forEach((value, name)=>{
+            data[name] = value
+        })
+        if(onValue)
+            onValue(data)
+
     }
     return(
-        <form onSubmit={getValue}>
-            {children}
-        </form>
+        <form className={className} onSubmit={handleForm}>{children}</form>
     )
 }
 export default Form

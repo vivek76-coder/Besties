@@ -11,25 +11,32 @@ import NotFound from "./components/NotFound"
 import Friends from "./components/app/Friends"
 import Post from "./components/app/Post"
 import Dashboard from "./components/app/Dashboard"
+import Context from "./Context"
+import { useState } from "react"
+import { ToastContainer } from "react-toastify"
 
 const App = () =>{
+  const [email, setEmail] = useState(null)
   return(
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home/>}/>
-        <Route path="/login" element={<Login/>} />
-        <Route path="/signup" element={<Signup/>} />
-        <Route path="/app" element={<Layout/>}>
-          <Route path="Dashboard" element={<Dashboard/>}/>
-          <Route path="chat" element={<Chat/>}/>
-          <Route path="video-call" element={<Video/>}/>
-          <Route path="voice-chat" element={<Audio/>} />
-          <Route path="friends" element={<Friends/>}/>
-          <Route path="posts" element={<Post/>}/>
-        </Route>
-        <Route path="*" element={<NotFound/>}/>
-      </Routes>
-    </BrowserRouter>
+    <Context.Provider value={{email, setEmail}}>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home/>}/>
+          <Route path="/login" element={<Login/>} />
+          <Route path="/signup" element={<Signup/>} />
+          <Route path="/app" element={<Layout/>}>
+            <Route path="Dashboard" element={<Dashboard/>}/>
+            <Route path="chat" element={<Chat/>}/>
+            <Route path="video-call" element={<Video/>}/>
+            <Route path="voice-chat" element={<Audio/>} />
+            <Route path="friends" element={<Friends/>}/>
+            <Route path="posts" element={<Post/>}/>
+          </Route>
+          <Route path="*" element={<NotFound/>}/>
+        </Routes>
+      </BrowserRouter>
+      <ToastContainer />
+    </Context.Provider>
   )
 }
 export default App
