@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import Button from "./shared/Button"
 import Card from "./shared/Card"
 import Input from "./shared/Input"
@@ -8,10 +8,12 @@ import HttpIntercepter from "../lib/HttpIntercepter"
 import { toast } from "react-toastify"
 
 const Signup = ({})=>{
+    const navigate = useNavigate()
     const signup = async (value: FormDataType)=>{
         try{
            const {data} = await HttpIntercepter.post("/auth/signup", value)
            toast.success(data.message)
+           setTimeout(()=>navigate('/login'),1000)
         } catch(err : unknown) {
             CatchError(err, "top-center")
         }

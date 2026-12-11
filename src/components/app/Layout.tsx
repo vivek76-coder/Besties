@@ -1,11 +1,13 @@
 import { Link, Outlet, useLocation } from "react-router-dom"
 import Avatar from '../shared/Avatar'
 import Card from "../shared/Card"
-import { useState } from "react"
+import { useContext, useState } from "react"
 import Button from "../shared/Button"
+import Context from "../../Context"
 
 
 const Layout = ()=>{
+    const {session} = useContext(Context)
     const [leftAsidesize, setleftAsideSize] = useState(140)
     const rightAsideSize = 450
     const  collapseSize = 140
@@ -48,8 +50,8 @@ const Layout = ()=>{
                         leftAsidesize === collapseSize 
                             ? <i className="ri-user-fill text-xl text-white animate__animated animate__fadeIn"></i>
                             : <div className="animate__animated animate__fadeIn">
-                                <Avatar title="vivek singh thakur"
-                                        subtitle="fullstack developer"
+                                <Avatar title={session.fullname}
+                                        subtitle={session.email}
                                         image="/images/logo.webp"
                                         titleColor="white"
                                         subtitleColor="#ddd"/>
