@@ -2,12 +2,13 @@ import { Link, Outlet, useLocation } from "react-router-dom"
 import Avatar from '../shared/Avatar'
 import Card from "../shared/Card"
 import { useContext, useState } from "react"
-import Button from "../shared/Button"
 import Context from "../../Context"
-
+import HttpIntercepter from "../../lib/HttpIntercepter"
+import type { AxiosRequestConfig } from "axios"
+import {v4 as uuid} from 'uuid'
 
 const Layout = ()=>{
-    const {session} = useContext(Context)
+    const {session, setSession} = useContext(Context)
     const [leftAsidesize, setleftAsideSize] = useState(140)
     const rightAsideSize = 450
     const  collapseSize = 140
@@ -42,6 +43,34 @@ const Layout = ()=>{
         }
     ]
 
+    const uploadImage = ()=>{
+        const input = document.createElement("input")
+        input.type = 'file'
+        input.accept = 'image/*'
+        input.click()
+        input.onchange = async ()=>{
+            const file = input.files[0]
+            const payload = {
+                path: `picture-storages/${uuid()}.png`,
+                type: file.type
+            }
+            try{
+                const options: AxiosRequestConfig<File, any> = {
+                    headers: {
+                        'Content-Type': file.type
+                    }
+                }
+                const {data} = await HttpIntercepter.post('/storage/upload', payload)
+                await HttpIntercepter.put(data.url, file, options)
+               const {data: user} =  await HttpIntercepter.put('/auth/profile-picture', payload)
+               setSession({...session, image: user.url})
+               console.log(user)
+            } catch(err) {
+                console.log(err)
+            }
+        }
+
+    }
     return(
         <div className="min-h-screen">
             <aside className="bg-white fixed top-0 left-0 h-full p-8 overflow-auto" style={{width:leftAsidesize, transition: '0.2s'}}>
@@ -50,9 +79,10 @@ const Layout = ()=>{
                         leftAsidesize === collapseSize 
                             ? <i className="ri-user-fill text-xl text-white animate__animated animate__fadeIn"></i>
                             : <div className="animate__animated animate__fadeIn">
-                                <Avatar title={session.fullname}
+                                <Avatar onClick={uploadImage}
+                                        title={session.fullname}
                                         subtitle={session.email}
-                                        image="/images/logo.webp"
+                                        image={session.image || "/images/logo.webp"}
                                         titleColor="white"
                                         subtitleColor="#ddd"/>
                                </div>

@@ -8,7 +8,7 @@ const Chat = ({})=>{
             <div className="h-[450px] overflow-auto space-y-12 pr-6 relative ">
                 {
                     Array(20).fill(0).map((item, index)=>(
-                        <div className="flex flex-col gap-4 items-start">
+                        <div key={index} className="flex flex-col gap-4 items-start">
                             <Avatar image="images/logo.webp" size="md" />
                             <div className="relative bg-rose-50 px-4 py-2 rounded-lg flex-1 text-pink-500 border border-rose-100">
                                 <h1 className="font-medium text-black">Er Saurav</h1>

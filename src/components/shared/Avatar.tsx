@@ -7,13 +7,14 @@ interface AvatarInterface{
     titleColor?:string
     subtitleColor?:string
     size?: "lg" | "md"
+    onClick?:()=>void
 } 
-const Avatar: FC<AvatarInterface> = ({size="lg", title, subtitle="subtitle missing", image, titleColor="#000000", subtitleColor="#f5f5f5"})=>{
+const Avatar: FC<AvatarInterface> = ({onClick,size="lg", title, subtitle="subtitle missing", image, titleColor="#000000", subtitleColor="#f5f5f5"})=>{
     return(
         <div className="flex gap-3 items-cetner">
             {
                 image && 
-                <img src={image} alt="image" className={`${size === "lg"? "w-12 h-12" : "w-8 h-8"} rounded-full object-cover`}/>
+                <img onClick={onClick} src={image} alt="image" className={`${size === "lg"? "w-12 h-12" : "w-8 h-8"} rounded-full object-cover`}/>
             }
             {
                 (title && subtitle) &&
