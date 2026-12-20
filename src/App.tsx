@@ -14,7 +14,8 @@ import Dashboard from "./components/app/Dashboard"
 import Context from "./Context"
 import { useState } from "react"
 import { ToastContainer } from "react-toastify"
-import Guard from "./Guard"
+import AuthGuard from "./Guards/AuthGuard"
+import RedirectGuard from "./Guards/RedirectGuard"
 
 const App = () =>{
   const [session, setSession] = useState(null)  
@@ -24,9 +25,11 @@ const App = () =>{
       
         <Routes>
           <Route path="/" element={<Home/>}/>
-          <Route path="/login" element={<Login/>} />
-          <Route path="/signup" element={<Signup/>} />
-          <Route element={<Guard/>}>
+          <Route element={<RedirectGuard/>}>
+            <Route path="/login" element={<Login/>} />
+            <Route path="/signup" element={<Signup/>} />
+          </Route>
+          <Route element={<AuthGuard/>}>
             <Route path="/app" element={<Layout/>}>
               <Route path="Dashboard" element={<Dashboard/>}/>
               <Route path="chat" element={<Chat/>}/>

@@ -1,9 +1,9 @@
 import { useContext, useEffect } from "react"
-import HttpIntercepter from "./lib/HttpIntercepter"
-import Context from "./Context"
+import HttpIntercepter from "../lib/HttpIntercepter"
+import Context from "../Context"
 import { Navigate, Outlet } from "react-router-dom"
 
-const Guard = ()=>{
+const RedirectGuard = ()=>{
     const {session, setSession } = useContext(Context)
     useEffect(()=>{
         getSession()
@@ -22,10 +22,10 @@ const Guard = ()=>{
     }
         
     if(session === false)
-        return <Navigate to='/login' />
+        return <Outlet/>
     
 
-    return <Outlet/>
+    return <Navigate to="/app"/>
 }
 
-export default Guard
+export default RedirectGuard

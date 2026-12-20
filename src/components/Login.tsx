@@ -12,9 +12,8 @@ const Login = ()=>{
     const navigate = useNavigate()
     const login = async (value: FormDataType)=>{
         try{
-            const {data} = await HttpIntercepter.post("/auth/login", value)
-            toast.success(data.message, {position: "top-center"})
-            setTimeout(()=>navigate("/app"),1000)
+            await HttpIntercepter.post("/auth/login", value)
+            navigate("/app")
         } catch(err) {
             CatchError(err, "top-center")
         }

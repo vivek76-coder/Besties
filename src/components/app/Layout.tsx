@@ -1,4 +1,4 @@
-import { Link, Outlet, useLocation } from "react-router-dom"
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom"
 import Avatar from '../shared/Avatar'
 import Card from "../shared/Card"
 import { useContext, useState } from "react"
@@ -6,13 +6,23 @@ import Context from "../../Context"
 import HttpIntercepter from "../../lib/HttpIntercepter"
 import type { AxiosRequestConfig } from "axios"
 import {v4 as uuid} from 'uuid'
+import useSWR, { mutate } from 'swr'
+import { Fetcher } from "../../lib/Fetcher"
+const EightminutInMs =8*60*1000
+import axios from "axios"
+axios.defaults.baseURL = 'http://localhost:8080'
 
 const Layout = ()=>{
+    const {error} = useSWR("/auth/refresh-token", Fetcher,{
+        refreshInterval: EightminutInMs,
+        shouldRetryOnError: false
+    })
     const {session, setSession} = useContext(Context)
     const [leftAsidesize, setleftAsideSize] = useState(140)
     const rightAsideSize = 450
     const  collapseSize = 140
     const {pathname} = useLocation()
+    const navigate = useNavigate()
     
     const getpathname = (path:string)=>{
         return path.split("/").pop()?.split("-").join("")
@@ -64,12 +74,21 @@ const Layout = ()=>{
                 await HttpIntercepter.put(data.url, file, options)
                const {data: user} =  await HttpIntercepter.put('/auth/profile-picture', payload)
                setSession({...session, image: user.url})
-               console.log(user)
+               console.log(user.url)
+               mutate("/auth/refresh-token")
             } catch(err) {
                 console.log(err)
             }
         }
+    }
 
+    const logout = async()=>{
+        try{
+            const {data} = await HttpIntercepter.post('/auth/logout')
+            navigate('/login')
+        } catch(err) {
+            console.log(err)
+        }
     }
     return(
         <div className="min-h-screen">
@@ -98,7 +117,7 @@ const Layout = ()=>{
                     }
                     </>
 
-                    <button className="flex items-center gap-2 text-gray-300 py-3 hover:text-white">
+                    <button onClick={logout} className="flex items-center gap-2 text-gray-300 py-3 hover:text-white">
                         <i className="ri-logout-circle-r-line text-xl"></i>
                         <label className={`capitalize ${leftAsidesize===collapseSize?"hidden": ''}`}>Logout</label>
                     </button>
