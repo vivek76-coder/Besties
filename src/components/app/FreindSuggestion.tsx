@@ -1,6 +1,6 @@
 import { Fetcher } from "../../lib/Fetcher"
 import Card from "../shared/Card"
-import useSWR from 'swr'
+import useSWR, { mutate } from 'swr'
 import { Skeleton } from "antd"
 import Error from "../shared/Error"
 
@@ -17,11 +17,12 @@ interface LoadingInterface {
 const FriendSuggestion = ()=>{
     const [loading, setLoading] = useState<LoadingInterface>({state:false, index: 0})
     const {data, error ,isLoading} = useSWR('/friends', Fetcher)
-    const sendFriendsRequest = async(id: string, index:number)=>{
+    const sendFriendsRequest = async(id: any, index:number)=>{
         try{
             setLoading({state:true, index})
-            const {data} = await HttpIntercepter.post("/friends", id)
-            console.log(data)
+            await HttpIntercepter.post("/friends", {friend: id})
+            mutate("/friends")
+            mutate("/friends/fetch")
         } 
         catch(err){
             CatchError(err)
