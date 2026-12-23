@@ -13,6 +13,7 @@ import Post from "./components/app/Post"
 import Dashboard from "./components/app/Dashboard"
 import Context from "./Context"
 import { useState } from "react"
+import 'font-awesome/css/font-awesome.min.css'
 import { ToastContainer } from "react-toastify"
 import AuthGuard from "./Guards/AuthGuard"
 import RedirectGuard from "./Guards/RedirectGuard"

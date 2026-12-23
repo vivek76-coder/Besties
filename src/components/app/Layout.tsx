@@ -10,6 +10,7 @@ import useSWR, { mutate } from 'swr'
 import { Fetcher } from "../../lib/Fetcher"
 const EightminutInMs =8*60*1000
 import axios from "axios"
+import FriendSuggestion from "./FreindSuggestion"
 axios.defaults.baseURL = 'http://localhost:8080'
 
 const Layout = ()=>{
@@ -62,20 +63,20 @@ const Layout = ()=>{
             const file = input.files[0]
             const payload = {
                 path: `picture-storages/${uuid()}.png`,
-                type: file.type
+                type: file.type,
+                status: 'public-read'
             }
             try{
                 const options: AxiosRequestConfig<File, any> = {
                     headers: {
-                        'Content-Type': file.type
+                        'Content-Type': file.type,
                     }
                 }
                 const {data} = await HttpIntercepter.post('/storage/upload', payload)
                 await HttpIntercepter.put(data.url, file, options)
-               const {data: user} =  await HttpIntercepter.put('/auth/profile-picture', payload)
-               setSession({...session, image: user.url})
-               console.log(user.url)
-               mutate("/auth/refresh-token")
+                const {data: user} =  await HttpIntercepter.put('/auth/profile-picture', payload)
+                setSession({...session, image: user.image})
+                mutate("/auth/refresh-token")
             } catch(err) {
                 console.log(err)
             }
@@ -132,25 +133,7 @@ const Layout = ()=>{
             </section>
 
             <aside className="bg-white fixed top-0 right-0 h-fulll p-8 overflow-auto" style={{width:rightAsideSize, transition:'0.2s'}}>
-                <div className="h-[250px] overflow-auto">
-                <Card title="suggestedd" divider>
-                    <div className="space-y-5">
-                        {
-                            Array(20).fill(0).map((item, index)=>(
-                                <div key={index} className="flex gap-4">
-                                    <img src="/images/logo.webp" alt="webp" className="w-16 h-16 rounded objet-cover"/>
-                                    <div>
-                                        <h1 className="text-black font-medium">Ravi ranjan kumar</h1>
-                                        <button className="bg-green-400 text-white rounded px-2 py-1 text-xs hover:bg-green-500 mt-1"> <i className="ri-user-add-line mr-1"> Add Friend</i> </button>
-
-                                    </div>
-                                </div>
-
-                            ))
-                        }
-                    </div>
-                </Card>
-                </div>
+                <FriendSuggestion/>
                 <Card title='friends' divider>
                     <div className="space-y-5 overflow-auto">
                         {

@@ -16,9 +16,17 @@ interface ButtonInterface {
     type?: 'primary' | "secondary" | "danger" | "warning" | "dark" | "success" | "info"
     onClick?: ()=>void
     icon?: string
+    loading?: boolean
 }
 
-const Button: FC<ButtonInterface> = ({children, type="primary", onClick, icon})=>{
+const Button: FC<ButtonInterface> = ({loading,children, type="primary", onClick, icon})=>{
+    if(loading){
+        return (
+            <div>
+                <i className="fa fa-spinner fa-spin"></i> Processing..
+            </div>
+        )
+    }
     return(
         <button className={ButtonModel[type]} onClick={onClick}>
             {
