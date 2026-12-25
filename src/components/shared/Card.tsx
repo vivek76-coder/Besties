@@ -5,10 +5,12 @@ interface CardInterface{
     footer?: ReactElement
     divider?: boolean
     noPadding?:boolean
+    noBorder?: boolean 
+    noShadow?: boolean
 }
-const Card: FC<CardInterface>  = ({children, title, footer, divider=false, noPadding=false})=>{
+const Card: FC<CardInterface>  = ({children, title, footer, divider=false, noPadding=false, noBorder=false, noShadow=false})=>{
     return( 
-        <div className={`bg-white shadow-lg ${noPadding ? '' :'px-5 py-4'} rounded-lg border border-gray-100 space-y-2`}>
+        <div className={`{bg-white ${noShadow?'':'shadow-lg'} ${noPadding ? '' :'px-5 py-4'} rounded-lg ${noBorder ? '': 'border border-gray-100 '}space-y-2`}>
             {
                 title && 
                 <h1 className="text-lg font-semibold">{title}</h1>

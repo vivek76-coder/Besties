@@ -6,7 +6,8 @@ import { Empty, Skeleton } from "antd"
 import CatchError from "../../lib/CatchError"
 import HttpIntercepter from "../../lib/HttpIntercepter"
 const Friends = ()=>{
-    const {data, error, isLoading} = useSWR('/friends/fetch', Fetcher)
+    const {data, error, isLoading} = useSWR('/friends', Fetcher)
+    console.log(data)
     if(error)
         return <Error message={error.message}/>
     if(isLoading)
@@ -16,7 +17,7 @@ const Friends = ()=>{
     const unFriend = async (id: string)=>{
         try{
             await HttpIntercepter.delete(`/friends/${id}`)
-            mutate("/friends/fetch")
+            mutate("/friends/suggested")
             mutate("/friends")
         } catch(err){
             CatchError(err)
@@ -25,11 +26,11 @@ const Friends = ()=>{
     return(
         <div className="grid grid-cols-3 gap-8">
             {
-                data.map((item, index)=>(
+                data.map((item: any, index: number)=>(
                     <Card key={index}>
                         <div className="flex flex-col items-center gap-3">
-                            <img src={item.friend.image || "/images/avt.avif"} alt="avif" className="w-16 h-16 rounded-full object-cover"/>
-                            <h1 className="text-base font-medium text-black">{item.friend.fullname}</h1>
+                            <img src={item.image || "/images/avt.avif"} alt="avif" className="w-16 h-16 rounded-full object-cover"/>
+                            <h1 className="text-base font-medium text-black">{item.fullname}</h1>
                            {
                             item.status === 'accepted' ? 
                             <button onClick={()=>unFriend(item._id)} className="bg-rose-400 text-white rounded px-2 py-1 text-xs hover:bg-rose-500 mt-1 font-medium">

@@ -1,7 +1,7 @@
 import { Fetcher } from "../../lib/Fetcher"
 import Card from "../shared/Card"
 import useSWR, { mutate } from 'swr'
-import { Skeleton } from "antd"
+import { Empty, Skeleton } from "antd"
 import Error from "../shared/Error"
 
 import { useState } from "react"
@@ -16,13 +16,13 @@ interface LoadingInterface {
 
 const FriendSuggestion = ()=>{
     const [loading, setLoading] = useState<LoadingInterface>({state:false, index: 0})
-    const {data, error ,isLoading} = useSWR('/friends', Fetcher)
+    const {data, error ,isLoading} = useSWR('/friends/suggested', Fetcher)
     const sendFriendsRequest = async(id: any, index:number)=>{
         try{
             setLoading({state:true, index})
             await HttpIntercepter.post("/friends", {friend: id})
+            mutate("/friends/suggested")
             mutate("/friends")
-            mutate("/friends/fetch")
         } 
         catch(err){
             CatchError(err)
@@ -31,13 +31,16 @@ const FriendSuggestion = ()=>{
             setLoading({state:false, index: 0})
         }
     }
+    if(error)
+        return <Error message={error.message}/>
+    if(isLoading)
+        return <Skeleton active/>
+    if(data.length ===0)
+        return <Empty />
     return(
-        <div className="h-[250px] overflow-auto rounded-2xl border border-red-200 shadow-sm max-w-md mx-auto">
-            <Card title="suggestedd" divider>
-                {isLoading && <Skeleton active/>}
-                {error && <Error message={error.message}/>}
+            <Card noBorder noPadding noShadow>
                     <div className="space-y-5">
-                        { data &&
+                        {
                             data.map((item: any, index: number)=>(
                                 <div key={index} className="flex gap-4 items-center">
                                     <img src={item.image ||"/images/logo.webp"} alt="webp" className="w-14 h-14 min-w-14 min-h-14 aspect-square rounded-full object-cover object-center"/>
@@ -50,7 +53,6 @@ const FriendSuggestion = ()=>{
                         }
                     </div>
             </Card>
-        </div>
     )
 }
 

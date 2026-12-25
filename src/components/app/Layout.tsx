@@ -11,6 +11,7 @@ import { Fetcher } from "../../lib/Fetcher"
 const EightminutInMs =8*60*1000
 import axios from "axios"
 import FriendSuggestion from "./FreindSuggestion"
+import FriendRequest from "./FriendRequest"
 axios.defaults.baseURL = 'http://localhost:8080'
 
 const Layout = ()=>{
@@ -132,8 +133,15 @@ const Layout = ()=>{
                 </Card>
             </section>
 
-            <aside className="bg-white fixed top-0 right-0 h-fulll p-8 overflow-auto" style={{width:rightAsideSize, transition:'0.2s'}}>
+            <aside className="bg-white fixed top-0 right-0 h-fulll p-8 overflow-auto space-y-4" style={{width:rightAsideSize, transition:'0.2s'}}>
+                <div className="h-[250px] overflow-auto rounded-2xl border border-red-200 shadow-sm max-w-md mx-auto p-4 space-y-3">
+                    <h1 className="text-lg font-semibold">suggested</h1>
                 <FriendSuggestion/>
+                </div>
+                <div className="h-[250px] overflow-auto rounded-2xl border border-red-200 shadow-sm max-w-md mx-auto p-4 space-y-3">
+                    <h1 className="text-lg font-semibold">Friend Request</h1>
+                <FriendRequest/>
+                </div>
                 <Card title='friends' divider>
                     <div className="space-y-5 overflow-auto">
                         {
