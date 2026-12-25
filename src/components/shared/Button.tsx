@@ -1,4 +1,4 @@
-import { type FC } from "react";
+import { type FC, type ReactElement, type ReactNode } from "react";
 import 'remixicon/fonts/remixicon.css'
 
 const ButtonModel = {
@@ -12,7 +12,7 @@ const ButtonModel = {
 }
 
 interface ButtonInterface {
-    children?: string
+    children?: ReactNode
     type?: 'primary' | "secondary" | "danger" | "warning" | "dark" | "success" | "info"
     onClick?: ()=>void
     icon?: string

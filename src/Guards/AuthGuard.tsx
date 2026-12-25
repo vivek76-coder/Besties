@@ -20,7 +20,8 @@ const AuthGuard = ()=>{
             setSession(false)   
         }     
     }
-        
+    if(session === null)
+        return null;
     if(session === false)
         return <Navigate to='/login' />
     
