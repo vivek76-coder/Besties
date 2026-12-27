@@ -8,7 +8,6 @@ import Chat from "./components/app/Chat"
 import Video from "./components/app/Video"
 import Audio from "./components/app/Audio"
 import NotFound from "./components/NotFound"
-import Friends from "./components/app/Friends"
 import Post from "./components/app/Post"
 import Dashboard from "./components/app/Dashboard"
 import Context from "./Context"
@@ -17,6 +16,7 @@ import 'font-awesome/css/font-awesome.min.css'
 import { ToastContainer } from "react-toastify"
 import AuthGuard from "./Guards/AuthGuard"
 import RedirectGuard from "./Guards/RedirectGuard"
+import Friends from "./components/app/Friend/Friends"
 
 const App = () =>{
   const [session, setSession] = useState(null)  

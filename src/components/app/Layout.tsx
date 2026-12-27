@@ -9,9 +9,11 @@ import type { AxiosRequestConfig } from "axios"
 import { v4 as uuid } from "uuid"
 import useSWR, { mutate } from "swr"
 import { Fetcher } from "../../lib/Fetcher"
-import FriendSuggestion from "./FreindSuggestion"
-import FriendRequest from "./FriendRequest"
 import axios from "axios"
+import FriendSuggestion from "./Friend/FreindSuggestion"
+import FriendRequest from "./Friend/FriendRequest"
+import FriendOnline from "./Friend/FreindOnline"
+import Logo from "./Friend/Logo"
 
 axios.defaults.baseURL = 'http://localhost:8080'
 
@@ -99,14 +101,13 @@ const Layout = () => {
                 <button
                     onClick={() => setMobileMenu(!mobileMenu)}
                     className="text-2xl"
-                >
+                    >
                     <i className="ri-menu-line" />
                 </button>
 
                 <h1 className="font-semibold capitalize">
                     {getpathname(pathname)}
                 </h1>
-
                 <button
                     onClick={() => setRightMenu(!rightMenu)}
                     className="text-2xl"
@@ -191,6 +192,9 @@ const Layout = () => {
                 `}
             >
                 <div className="max-w-full">
+                    <div className="hidden lg:block">
+                    <Logo />
+                    </div>
                     <Card
                         title={
                             <button className="flex items-center gap-3" onClick={() => setCollapsed(!collapsed)}>
@@ -218,11 +222,16 @@ const Layout = () => {
                 `}
             >
                 <div className="flex justify-between items-center mb-5 lg:hidden">
-                    <h2 className="font-semibold">Friends & Requests</h2>
+                    <h2 className="font-semibold">Friends</h2>
                     <button onClick={() => setRightMenu(false)}>
                         <i className="ri-close-line text-2xl" />
                     </button>
                 </div>
+                <div className="h-[400px] overflow-y-auto rounded-2xl border shadow-sm p-4 space-y-3 mb-5">
+                    <h1 className="text-lg font-semibold">Online</h1>
+                    <FriendOnline />
+                </div>
+
 
                 <div className="h-[250px] overflow-y-auto rounded-2xl border shadow-sm p-4 space-y-3 mb-5">
                     <h1 className="text-lg font-semibold">Suggested</h1>
@@ -233,40 +242,6 @@ const Layout = () => {
                     <h1 className="text-lg font-semibold">Friend Request</h1>
                     <FriendRequest />
                 </div>
-
-                <Card title="Friends" divider>
-                    <div className="space-y-4 max-h-[400px] overflow-y-auto">
-                        {Array(20).fill(0).map((_, index) => (
-                            <div
-                                key={index}
-                                className="bg-gray-50 p-3 rounded-lg flex justify-between items-center gap-2"
-                            >
-                                <Avatar
-                                    size="md"
-                                    image="/images/logo.webp"
-                                    title="saurav kumar"
-                                    subtitle={
-                                        <small className={`font-medium ${index % 2 === 0 ? "text-zinc-400" : "text-green-400"}`}>
-                                            {index % 2 === 0 ? "offline" : "online"}
-                                        </small>
-                                    }
-                                />
-
-                                <div className="flex gap-3">
-                                    <Link to="/app/chat" className="text-blue-500">
-                                        <i className="ri-chat-ai-line" />
-                                    </Link>
-                                    <Link to="/app/voice-chat" className="text-green-500">
-                                        <i className="ri-phone-line" />
-                                    </Link>
-                                    <Link to="/app/video-call" className="text-amber-500">
-                                        <i className="ri-video-on-ai-line" />
-                                    </Link>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </Card>
             </aside>
 
         </div>

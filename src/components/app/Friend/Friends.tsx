@@ -1,12 +1,12 @@
 
-import { Fetcher } from "../../lib/Fetcher"
-import Card from "../shared/Card"
 import useSWR, { mutate } from "swr"
-import Error from "../shared/Error"
-import { Empty, Skeleton } from "antd"
-import CatchError from "../../lib/CatchError"
-import HttpIntercepter from "../../lib/HttpIntercepter"
 import { Link } from "react-router-dom"
+import { Fetcher } from "../../../lib/Fetcher"
+import Error from "../../shared/Error"
+import { Empty, Skeleton } from "antd"
+import HttpIntercepter from "../../../lib/HttpIntercepter"
+import CatchError from "../../../lib/CatchError"
+import Card from "../../shared/Card"
 
 const Friends = () => {
     const { data, error, isLoading } = useSWR("/friends", Fetcher)

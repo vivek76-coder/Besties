@@ -1,14 +1,12 @@
-import { Fetcher } from "../../lib/Fetcher"
-import Card from "../shared/Card"
 import useSWR, { mutate } from 'swr'
 import { Empty, Skeleton } from "antd"
-import Error from "../shared/Error"
-
 import { useState } from "react"
-import CatchError from "../../lib/CatchError"
-import HttpIntercepter from "../../lib/HttpIntercepter"
-import SmallButton from "../shared/SmallButton"
-
+import { Fetcher } from '../../../lib/Fetcher'
+import HttpIntercepter from '../../../lib/HttpIntercepter'
+import CatchError from '../../../lib/CatchError'
+import Error from '../../shared/Error'
+import Card from '../../shared/Card'
+import SmallButton from '../../shared/SmallButton'
 interface LoadingInterface {
     state: boolean
     index: number

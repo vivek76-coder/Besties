@@ -1,11 +1,11 @@
-import { Fetcher } from "../../lib/Fetcher"
-import Card from "../shared/Card"
 import useSWR, { mutate } from 'swr'
 import { Empty, Skeleton } from "antd"
-import Error from "../shared/Error"
 import { useState } from "react"
-import CatchError from "../../lib/CatchError"
-import HttpIntercepter from "../../lib/HttpIntercepter"
+import { Fetcher } from '../../../lib/Fetcher'
+import HttpIntercepter from '../../../lib/HttpIntercepter'
+import CatchError from '../../../lib/CatchError'
+import Error from '../../shared/Error'
+import Card from '../../shared/Card'
 
 interface LoadingInterface {
     state: boolean
@@ -13,7 +13,6 @@ interface LoadingInterface {
 }
 
 const FriendRequest = ()=>{
-    const [loading, setLoading] = useState<LoadingInterface>({state:false, index: 0})
     const {data, error ,isLoading} = useSWR('/friends/request', Fetcher)
     const updateFriendRequest = async (id: string)=> {
         try{
