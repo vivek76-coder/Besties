@@ -14,6 +14,7 @@ import FriendSuggestion from "./Friend/FreindSuggestion"
 import FriendRequest from "./Friend/FriendRequest"
 import FriendOnline from "./Friend/FreindOnline"
 import Logo from "./Friend/Logo"
+import socket from "../../lib/socket"
 
 axios.defaults.baseURL = 'http://localhost:8080'
 
@@ -87,6 +88,7 @@ const Layout = () => {
     const logout = async () => {
         try {
             await HttpIntercepter.post("/auth/logout")
+            socket.disconnect()
             navigate("/login")
         } catch (err) {
             console.log(err)

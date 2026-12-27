@@ -6,6 +6,7 @@ import Input from "./shared/Input"
 import Form, { type FormDataType } from "./shared/Form"
 import HttpIntercepter from "../lib/HttpIntercepter"
 import CatchError from "../lib/CatchError"
+import socket from "../lib/socket"
 
 const Login = () => {
     const navigate = useNavigate()
@@ -13,6 +14,7 @@ const Login = () => {
     const login = async (value: FormDataType) => {
         try {
             await HttpIntercepter.post("/auth/login", value)
+            socket.connect()
             navigate("/app")
         } catch (err) {
             CatchError(err, "top-center")

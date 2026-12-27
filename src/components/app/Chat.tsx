@@ -1,9 +1,12 @@
 
+import { useEffect } from "react"
 import Avatar from "../shared/Avatar"
 import Button from "../shared/Button"
 import Input from "../shared/Input"
+import socket from "../../lib/socket"
 
 const Chat = () => {
+
     return (
         <div className="flex flex-col h-[calc(100dvh-140px)] min-h-[400px]">
 
