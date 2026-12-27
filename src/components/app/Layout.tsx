@@ -31,7 +31,6 @@ const Layout = () => {
     // const mainSectionDimention = {
     //     width: 
     // }
-    console.log(rightMenu, collapsed)
     const { pathname } = useLocation()
     const navigate = useNavigate()
 
